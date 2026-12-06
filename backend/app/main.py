@@ -54,6 +54,16 @@ app.include_router(supply_chain.router)
 app.include_router(intelligence.router)
 
 
+@app.get("/")
+def root_status():
+    return {
+        "status": "ok",
+        "service": "MediSync AI API",
+        "docs": "/docs",
+        "health": "/api/health",
+    }
+
+
 @app.get("/api/health")
 def health_check():
     return {"status": "healthy", "service": "MediSync AI Backend", "phase": 2}
